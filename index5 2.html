@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Toxic Comment Softener</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 15px;
+    }
+    textarea {
+      width: 100%;
+      height: 140px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      color: green;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>Advanced Toxic Comment Softener</h1>
+  <textarea id="comment" placeholder="Write your comment here..."></textarea><br />
+  <button onclick="softenComment()">Make Comment Positive</button>
+  <div id="result"></div>
+
+  <script>
+    // Expanded toxic words and positive replacements
+    const replacements = {
+      // Common toxic words
+      "idiot": "clever",
+      "stupid": "smart",
+      "dumb": "wise",
+      "hate": "love",
+      "ugly": "beautiful",
+      "trash": "valuable",
+      "screw": "help",
+      "damn": "good",
+      "bitch": "friend",
+      "asshole": "kind person",
+      "jerk": "nice person",
+      "fool": "genius",
+      "disgusting": "pleasant",
+
+      // Gen Z / slang insults
+      "cringe": "cool",
+      "basic": "unique",
+      "salty": "calm",
+      "sus": "trustworthy",
+      "thot": "respectful person",
+      "bet": "definitely",
+      "tea": "information",
+      "clapback": "response",
+      "ghost": "ignore politely",
+      "slay": "shine",
+      "shade": "compliment",
+      "dead": "alive",
+      "lit": "great",
+      "savage": "kind",
+      "woke": "aware",
+      "flex": "show",
+
+      // Jargon / common insults
+      "moron": "intelligent person",
+      "loser": "winner",
+      "dick": "gentleman",
+      "bastard": "hero",
+      "twat": "friend",
+      "prick": "pal",
+      "shithead": "nice person",
+      "douche": "cool person",
+      "pissed": "upset",
+      "jerkoff": "nice guy",
+      "dumbass": "smart person"
+    };
+
+    function softenComment() {
+      const commentInput = document.getElementById('comment');
+      const resultDiv = document.getElementById('result');
+      let comment = commentInput.value;
+
+      if (comment.trim() === "") {
+        resultDiv.textContent = "Please enter a comment.";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      // For each toxic word, replace all its occurrences (case-insensitive, whole words only)
+      for (const toxicWord in replacements) {
+        const regex = new RegExp(`\\b${toxicWord}\\b`, 'gi'); // \b for word boundary, g for all, i for ignore case
+
+        comment = comment.replace(regex, function(match) {
+          // Preserve original capitalization
+          if (match[0] === match[0].toUpperCase()) {
+            // Capitalize first letter of replacement
+            return replacements[toxicWord].charAt(0).toUpperCase() + replacements[toxicWord].slice(1);
+          } else {
+            return replacements[toxicWord];
+          }
+        });
+      }
+
+      resultDiv.textContent = comment;
+      resultDiv.style.color = "green";
+    }
+  </script>
+</body>
+</html>
